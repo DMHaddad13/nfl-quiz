@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>2026 NFL Season Quiz</title>
+
+  <script>
+    // =====================================================================
+    //  EDIT YOUR QUESTIONS HERE
+    // =====================================================================
+    //  Each question is one block between { and }, followed by a comma.
+    //
+    //  question : the question text
+    //  choices  : exactly 4 answer choices, in the order they appear
+    //  answer   : the correct choice. Copy it EXACTLY from the choices list.
+    //  funFact  : (optional) shown after the player answers
+    //  source   : (optional) link to where the fact came from
+    //
+    //  To add a question: copy one whole block (from { to },),
+    //  paste it below the last one, and change the words.
+    // =====================================================================
+    const QUESTIONS = [
+      {
+        question: "Which team won the 2026 NFL Kickoff game, a Super Bowl rematch?",
+        choices: ["New England Patriots", "Seattle Seahawks", "Kansas City Chiefs", "Philadelphia Eagles"],
+        answer: "Seattle Seahawks",
+        funFact: "Seattle won 13-10 at Lumen Field, opening 2026 the same way it ended 2025: by beating the Patriots.",
+        source: "https://www.nfl.com/scores/2026/week-1"
+      },
+      {
+        question: "In which city did the NFL play its first-ever regular-season game in Australia?",
+        choices: ["Sydney", "Brisbane", "Melbourne", "Perth"],
+        answer: "Melbourne",
+        funFact: "100,021 fans at the Melbourne Cricket Ground watched the 49ers beat the Rams 27-7.",
+        source: "https://www.espn.com/nfl/recap?gameId=401872657"
+      },
+      {
+        question: "The Bears beat the Panthers 59-37 in Week 1. How many combined points made it the highest-scoring season opener in NFL history?",
+        choices: ["78", "86", "96", "104"],
+        answer: "96",
+        funFact: "D'Andre Swift ran for 124 yards and three touchdowns, and Chicago scored its most points in a game since 1980.",
+        source: "https://www.espn.com/nfl/recap?gameId=401872661"
+      },
+      {
+        question: "Week 1 of 2026 had 791 total points, tying the Super Bowl-era record for an opening week. Which season set that mark first?",
+        choices: ["1984", "2012", "2020", "2023"],
+        answer: "2012",
+        funFact: "The Bears-Panthers shootout alone accounted for 96 of those 791 points.",
+        source: "https://www.nfl.com/news/nfl-ties-week-1-scoring-record-for-super-bowl-era"
+      },
+      {
+        question: "Which team had the AFC's best record, 10-1, after Thanksgiving?",
+        choices: ["Denver Broncos", "Kansas City Chiefs", "Buffalo Bills", "Cincinnati Bengals"],
+        answer: "Buffalo Bills",
+        funFact: "Buffalo got there even though Josh Allen threw for only 81 yards against the Chiefs.",
+        source: "https://www.nfl.com/news/the-bills-are-10-1-but-teammates-bailed-josh-allen-out-i-have-to-be-better"
+      },
+      {
+        question: "How did the Bills beat the Chiefs 13-10 on Thanksgiving night?",
+        choices: ["A pick-six", "A 57-yard field goal as time expired", "A Hail Mary", "A goal-line stand in overtime"],
+        answer: "A 57-yard field goal as time expired",
+        funFact: "Tyler Bass made the kick in heavy rain and wind.",
+        source: "https://www.espn.com/nfl/story/_/id/50582828/2026-nfl-buffalo-bills-kansas-city-chiefs-thanksgiving"
+      },
+      {
+        question: "The Eagles came back from 21 points down to beat the Cowboys 39-38 on Thanksgiving. Which backup quarterback led the comeback?",
+        choices: ["Tanner McKee", "Joe Milton III", "Kenny Pickett", "Kyle Trask"],
+        answer: "Joe Milton III",
+        funFact: "It was the largest comeback in Thanksgiving history, finished by Jake Elliott's 59-yard field goal with two seconds left.",
+        source: "https://www.espn.com/nfl/recap/_/gameId/401873080"
+      },
+      {
+        question: "Dallas set an unwanted record in that loss. What made the 2026 Cowboys the first team in NFL history to do it?",
+        choices: ["Most turnovers in 12 games", "Averaging 30+ points through 12 games while having a losing record", "Losing three straight games in overtime", "Allowing 40+ points four times"],
+        answer: "Averaging 30+ points through 12 games while having a losing record",
+        funFact: "They also became the first team to lose four home games in one season while scoring at least 30 points in each.",
+        source: "https://www.espn.com/nfl/recap/_/gameId/401873080"
+      },
+      {
+        question: "Steelers QB Aaron Rodgers passed which Hall of Famer to move into third place all-time in career touchdown passes?",
+        choices: ["Brett Favre", "Dan Marino", "Peyton Manning", "John Elway"],
+        answer: "Peyton Manning",
+        funFact: "Only Tom Brady and Drew Brees have thrown more touchdown passes than Rodgers.",
+        source: "https://www.nfl.com/news/steelers-aaron-rodgers-breaks-tie-peyton-manning-third-all-time-career-td-passes"
+      },
+      {
+        question: "Who held the No. 1 spot in NFL.com's Week 12 MVP tracker?",
+        choices: ["Joe Burrow", "Josh Allen", "Trevor Lawrence", "Brock Purdy"],
+        answer: "Brock Purdy",
+        funFact: "Purdy was No. 1 early, Joe Burrow took over at midseason, and Purdy got the top spot back in Week 12.",
+        source: "https://www.nfl.com/news/week-12-nfl-mvp-tracker-brock-purdy-reclaims-no-1-spot-what-is-each-candidate-thankful-for"
+      },
+    ];
+    // ===================== END OF QUESTIONS =====================
+  </script>
+
+  <style>
+    :root {
+      --bg: #0b2545;
+      --card: #ffffff;
+      --text: #1b1b1b;
+      --muted: #5c6570;
+      --accent: #c8102e;
+      --right: #1e8e3e;
+      --right-bg: #e6f4ea;
+      --wrong: #c62828;
+      --wrong-bg: #fdecea;
+      --border: #d5d9de;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 32px 16px;
+    }
+    .card {
+      background: var(--card);
+      width: 100%;
+      max-width: 640px;
+      border-radius: 14px;
+      padding: 28px 24px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    }
+    h1 { margin: 0; font-size: 1.7rem; text-align: center; }
+    .disclaimer {
+      margin: 6px 0 24px;
+      font-size: 0.8rem;
+      color: var(--muted);
+      text-align: center;
+    }
+    .progress { font-size: 0.9rem; color: var(--muted); margin-bottom: 8px; }
+    .question { font-size: 1.2rem; font-weight: 600; margin: 0 0 18px; line-height: 1.4; }
+    .choices { display: grid; gap: 10px; }
+    .choice {
+      text-align: left;
+      font-size: 1rem;
+      padding: 14px 16px;
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      background: #fff;
+      color: var(--text);
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .choice:hover:not(:disabled) { border-color: var(--bg); }
+    .choice:disabled { cursor: default; }
+    .choice.correct { border-color: var(--right); background: var(--right-bg); }
+    .choice.wrong { border-color: var(--wrong); background: var(--wrong-bg); }
+    .feedback { margin-top: 18px; line-height: 1.5; }
+    .feedback .verdict { font-weight: 700; font-size: 1.1rem; }
+    .feedback .verdict.right { color: var(--right); }
+    .feedback .verdict.wrong { color: var(--wrong); }
+    .feedback a { color: var(--bg); font-size: 0.9rem; }
+    .btn {
+      display: block;
+      margin: 22px auto 0;
+      padding: 12px 28px;
+      font-size: 1rem;
+      font-weight: 600;
+      border: none;
+      border-radius: 10px;
+      background: var(--accent);
+      color: #fff;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .btn:hover { filter: brightness(1.1); }
+    .center { text-align: center; }
+    .score { font-size: 3rem; font-weight: 800; margin: 10px 0; }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <h1>🏈 2026 NFL Season Quiz</h1>
+    <p class="disclaimer">Facts as of 11/27/26. Unofficial fan quiz, not affiliated with the NFL.</p>
+
+    <!-- Start screen -->
+    <section id="start-screen" class="center">
+      <p>How well do you know the 2026 season so far?</p>
+      <button class="btn" id="start-btn">Start Quiz</button>
+    </section>
+
+    <!-- Question screen -->
+    <section id="question-screen" class="hidden">
+      <div class="progress" id="progress"></div>
+      <p class="question" id="question-text"></p>
+      <div class="choices" id="choices"></div>
+      <div class="feedback" id="feedback"></div>
+      <button class="btn hidden" id="next-btn">Next</button>
+    </section>
+
+    <!-- End screen -->
+    <section id="end-screen" class="hidden center">
+      <p>Your final score</p>
+      <div class="score" id="final-score"></div>
+      <p id="final-message"></p>
+      <button class="btn" id="restart-btn">Play Again</button>
+    </section>
+  </main>
+
+  <script>
+    // ----- Quiz logic (you shouldn't need to change anything below) -----
+    let current = 0;
+    let score = 0;
+
+    const startScreen = document.getElementById("start-screen");
+    const questionScreen = document.getElementById("question-screen");
+    const endScreen = document.getElementById("end-screen");
+    const progressEl = document.getElementById("progress");
+    const questionEl = document.getElementById("question-text");
+    const choicesEl = document.getElementById("choices");
+    const feedbackEl = document.getElementById("feedback");
+    const nextBtn = document.getElementById("next-btn");
+
+    function showScreen(screen) {
+      [startScreen, questionScreen, endScreen].forEach(s => s.classList.add("hidden"));
+      screen.classList.remove("hidden");
+    }
+
+    function startQuiz() {
+      current = 0;
+      score = 0;
+      showScreen(questionScreen);
+      showQuestion();
+    }
+
+    function showQuestion() {
+      const q = QUESTIONS[current];
+      progressEl.textContent = "Question " + (current + 1) + " of " + QUESTIONS.length;
+      questionEl.textContent = q.question;
+      choicesEl.innerHTML = "";
+      feedbackEl.innerHTML = "";
+      nextBtn.classList.add("hidden");
+
+      q.choices.forEach(choice => {
+        const btn = document.createElement("button");
+        btn.className = "choice";
+        btn.textContent = choice;
+        btn.addEventListener("click", () => checkAnswer(btn, choice));
+        choicesEl.appendChild(btn);
+      });
+    }
+
+    function checkAnswer(clickedBtn, choice) {
+      const q = QUESTIONS[current];
+      const isRight = choice === q.answer;
+      if (isRight) score++;
+
+      // Lock all buttons and highlight the correct one
+      choicesEl.querySelectorAll(".choice").forEach(btn => {
+        btn.disabled = true;
+        if (btn.textContent === q.answer) btn.classList.add("correct");
+      });
+      if (!isRight) clickedBtn.classList.add("wrong");
+
+      // Show feedback
+      const verdict = document.createElement("div");
+      verdict.className = "verdict " + (isRight ? "right" : "wrong");
+      verdict.textContent = isRight ? "✅ Correct!" : "❌ Not quite. The answer is: " + q.answer;
+      feedbackEl.appendChild(verdict);
+
+      if (q.funFact) {
+        const fact = document.createElement("p");
+        fact.textContent = "Fun fact: " + q.funFact;
+        feedbackEl.appendChild(fact);
+      }
+      if (q.source) {
+        const link = document.createElement("a");
+        link.href = q.source;
+        link.target = "_blank";
+        link.rel = "noopener";
+        link.textContent = "Source";
+        feedbackEl.appendChild(link);
+      }
+
+      nextBtn.textContent = current === QUESTIONS.length - 1 ? "See My Score" : "Next";
+      nextBtn.classList.remove("hidden");
+    }
+
+    function nextQuestion() {
+      current++;
+      if (current < QUESTIONS.length) {
+        showQuestion();
+      } else {
+        showEnd();
+      }
+    }
+
+    function showEnd() {
+      showScreen(endScreen);
+      document.getElementById("final-score").textContent = score + " / " + QUESTIONS.length;
+      const pct = score / QUESTIONS.length;
+      let msg;
+      if (pct === 1) msg = "Perfect score! You're a true football expert. 🏆";
+      else if (pct >= 0.7) msg = "Great job! You really follow the season.";
+      else if (pct >= 0.4) msg = "Not bad! A few more games on the couch and you'll ace it.";
+      else msg = "Tough one! Time to catch up on the highlights.";
+      document.getElementById("final-message").textContent = msg;
+    }
+
+    document.getElementById("start-btn").addEventListener("click", startQuiz);
+    document.getElementById("restart-btn").addEventListener("click", startQuiz);
+    nextBtn.addEventListener("click", nextQuestion);
+  </script>
+</body>
+</html>
