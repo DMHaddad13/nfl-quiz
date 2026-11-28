@@ -29,7 +29,7 @@
         source: "https://www.nfl.com/scores/2026/week-1"
       },
       {
-        question: "In which city did the NFL play its first-ever regular-season game in Australia?",
+        question: "In which place did the NFL play its first-ever regular-season game in Australia?",
         choices: ["Sydney", "Brisbane", "Melbourne", "Perth"],
         answer: "Melbourne",
         funFact: "100,021 fans at the Melbourne Cricket Ground watched the 49ers beat the Rams 27-7.",
@@ -210,6 +210,7 @@
     // ----- Quiz logic (you shouldn't need to change anything below) -----
     let current = 0;
     let score = 0;
+    let order = []; // the questions in this game's shuffled order
 
     const startScreen = document.getElementById("start-screen");
     const questionScreen = document.getElementById("question-screen");
@@ -225,15 +226,26 @@
       screen.classList.remove("hidden");
     }
 
+    // Returns a shuffled copy of a list (the original list is not changed)
+    function shuffle(list) {
+      const copy = list.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
     function startQuiz() {
       current = 0;
       score = 0;
+      order = shuffle(QUESTIONS);
       showScreen(questionScreen);
       showQuestion();
     }
 
     function showQuestion() {
-      const q = QUESTIONS[current];
+      const q = order[current];
       progressEl.textContent = "Question " + (current + 1) + " of " + QUESTIONS.length;
       questionEl.textContent = q.question;
       choicesEl.innerHTML = "";
@@ -250,7 +262,7 @@
     }
 
     function checkAnswer(clickedBtn, choice) {
-      const q = QUESTIONS[current];
+      const q = order[current];
       const isRight = choice === q.answer;
       if (isRight) score++;
 
